@@ -47,7 +47,7 @@ jobs:
           cf8 target -o epa-prototyping -s admin-training
           migration_app="epa-business-platform-migrate-${GITHUB_RUN_ID}"
           migration_task="prisma-migrate-${GITHUB_RUN_ID}"
-          cf8 push "$migration_app" --no-manifest --task -p .
+          cf8 push "$migration_app" --no-manifest --task -m 2G -k 2G -p .
           cf8 set-env "$migration_app" NPM_CONFIG_PRODUCTION false
           cf8 bind-service "$migration_app" epa-db
           cf8 restage "$migration_app"
@@ -79,5 +79,5 @@ jobs:
         run: |
           migration_app="epa-business-platform-migrate-${GITHUB_RUN_ID}"
           if cf8 app "$migration_app" >/dev/null 2>&1; then
-            cf8 delete "$migration_app" --force --routes
+            cf8 delete "$migration_app" -f -r
           fi

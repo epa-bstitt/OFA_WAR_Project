@@ -5,7 +5,7 @@
       "contractCardsVisible": true,
       "enhancedEditorEnabled": true,
       "submissionEnabled": true,
-      "deadlineOverrideEnabled": false
+      "deadlineOverrideEnabled": true
     }
   }
 }
